@@ -14,6 +14,9 @@ namespace esphome {
 namespace m3_vedirect {
 
 Register *Switch::build_entity(Manager *manager, const REG_DEF *reg_def, const char *name) {
+#if ESPHOME_VERSION_CODE >= VERSION_CODE(2026, 12, 0)
+  return Register::drop_platform(manager, Platform::Switch);
+#else
 #if ESPHOME_VERSION_CODE >= VERSION_CODE(2025, 8, 0)
   if (App.get_switches().size() >= ESPHOME_ENTITY_SWITCH_COUNT) {
     return Register::drop_platform(manager, Platform::Switch);
@@ -29,6 +32,7 @@ Register *Switch::build_entity(Manager *manager, const REG_DEF *reg_def, const c
 #endif
 #endif
   return entity;
+#endif
 }
 
 void Switch::link_disconnected_() {

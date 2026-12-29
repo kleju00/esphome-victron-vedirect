@@ -14,6 +14,9 @@ namespace esphome {
 namespace m3_vedirect {
 
 Register *TextSensor::build_entity(Manager *manager, const REG_DEF *reg_def, const char *name) {
+#if ESPHOME_VERSION_CODE >= VERSION_CODE(2026, 12, 0)
+  return Register::drop_platform(manager, Platform::TextSensor);
+#else
 #if ESPHOME_VERSION_CODE >= VERSION_CODE(2025, 8, 0)
   if (App.get_text_sensors().size() >= ESPHOME_ENTITY_TEXT_SENSOR_COUNT) {
     return Register::drop_platform(manager, Platform::TextSensor);
@@ -30,6 +33,7 @@ Register *TextSensor::build_entity(Manager *manager, const REG_DEF *reg_def, con
 #endif
 #endif
   return entity;
+#endif
 }
 
 void TextSensor::link_disconnected_() {
